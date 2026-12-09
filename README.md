@@ -80,3 +80,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Keyboard access:** Menu controls support keyboard navigation, and focus styles make the selected control visible.
 - **Sound settings:** Sound effects and music levels can be adjusted from the Options panel.
 - **Reduced motion:** The Options panel can reduce decorative background movement.
+- **Saved preferences:** Audio and motion settings persist in local browser storage.
