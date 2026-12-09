@@ -64,3 +64,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Vent warnings:** A marked vertical danger zone shows where a burst can hit before the vent fires.
 - **Moving stones:** Platforms travel along fixed paths and carry the player while they stand on them.
 - **Platform path cues:** Track lines, endpoint markers, and direction arrows help players plan transfers.
+- **Route choices:** Some stages offer a safer longer route alongside a faster, narrower route.
