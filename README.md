@@ -68,3 +68,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Checkpoints:** Later stages activate safe ledges that become respawn points after a fall.
 - **Checkpoint progress:** Target progress is preserved when a checkpoint respawn is used in stages that support it.
 - **Branching stages:** Split routes let players decide which target branch to tackle first.
+- **Platform recovery:** Temporary platforms return after a delay in branch layouts, preventing dead ends.
