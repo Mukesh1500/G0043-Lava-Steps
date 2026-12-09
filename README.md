@@ -65,3 +65,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Moving stones:** Platforms travel along fixed paths and carry the player while they stand on them.
 - **Platform path cues:** Track lines, endpoint markers, and direction arrows help players plan transfers.
 - **Route choices:** Some stages offer a safer longer route alongside a faster, narrower route.
+- **Checkpoints:** Later stages activate safe ledges that become respawn points after a fall.
