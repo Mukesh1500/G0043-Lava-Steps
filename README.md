@@ -66,3 +66,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Platform path cues:** Track lines, endpoint markers, and direction arrows help players plan transfers.
 - **Route choices:** Some stages offer a safer longer route alongside a faster, narrower route.
 - **Checkpoints:** Later stages activate safe ledges that become respawn points after a fall.
+- **Checkpoint progress:** Target progress is preserved when a checkpoint respawn is used in stages that support it.
