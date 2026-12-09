@@ -73,3 +73,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Locked exits:** Attempting to leave before meeting objectives explains what the player still needs to do.
 - **Gauntlet stage:** Stage 9 combines a checkpoint, target detour, moving platform, disappearing steps, and a vent.
 - **Final ascent:** Stage 10 combines two targets, checkpoint recovery, a moving platform, disappearing steps, and a final vent crossing.
+- **Quick retry:** Press `R` during play to restart the current stage.
