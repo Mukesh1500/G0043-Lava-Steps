@@ -75,3 +75,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Final ascent:** Stage 10 combines two targets, checkpoint recovery, a moving platform, disappearing steps, and a final vent crossing.
 - **Quick retry:** Press `R` during play to restart the current stage.
 - **Failure recovery:** Lava and hazard collisions trigger a short restart sequence instead of a long game-over flow.
+- **Canvas gameplay:** Stage layouts, hazards, characters, and lava are drawn in the browser with the Canvas API.
