@@ -81,3 +81,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Sound settings:** Sound effects and music levels can be adjusted from the Options panel.
 - **Reduced motion:** The Options panel can reduce decorative background movement.
 - **Saved preferences:** Audio and motion settings persist in local browser storage.
+- **Simple setup:** The project uses plain HTML, CSS, and JavaScript; there is no package installation or build command.
