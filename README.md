@@ -63,3 +63,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Lava vents:** Vents cycle through a warning, burst, and cooldown, giving players a readable timing window.
 - **Vent warnings:** A marked vertical danger zone shows where a burst can hit before the vent fires.
 - **Moving stones:** Platforms travel along fixed paths and carry the player while they stand on them.
+- **Platform path cues:** Track lines, endpoint markers, and direction arrows help players plan transfers.
