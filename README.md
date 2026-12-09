@@ -60,3 +60,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Pendulum hazard:** The swinging rock follows a predictable arc so players can watch and time a crossing.
 - **Target gates:** Stages with targets keep the exit locked until the required glowing targets are activated.
 - **Target feedback:** The HUD tracks objective progress, and activated targets change appearance to confirm success.
+- **Lava vents:** Vents cycle through a warning, burst, and cooldown, giving players a readable timing window.
