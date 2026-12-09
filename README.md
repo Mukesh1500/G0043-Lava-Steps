@@ -56,3 +56,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 
 - **Stage 1 tutorial:** The first jumps teach movement and crumbling platforms before the final step introduces a visible, learnable drop trap.
 - **Rising lava:** Lava begins below the route and steadily limits how long players can wait between jumps.
+- **Stage 2 routes:** A wider upper path offers more room, while the shorter lower route asks for tighter jumps.
