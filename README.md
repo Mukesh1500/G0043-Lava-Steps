@@ -59,3 +59,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Stage 2 routes:** A wider upper path offers more room, while the shorter lower route asks for tighter jumps.
 - **Pendulum hazard:** The swinging rock follows a predictable arc so players can watch and time a crossing.
 - **Target gates:** Stages with targets keep the exit locked until the required glowing targets are activated.
+- **Target feedback:** The HUD tracks objective progress, and activated targets change appearance to confirm success.
