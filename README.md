@@ -79,3 +79,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Touch play:** On-screen movement and jump controls support touch devices.
 - **Keyboard access:** Menu controls support keyboard navigation, and focus styles make the selected control visible.
 - **Sound settings:** Sound effects and music levels can be adjusted from the Options panel.
+- **Reduced motion:** The Options panel can reduce decorative background movement.
