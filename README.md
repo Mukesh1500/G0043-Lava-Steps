@@ -70,3 +70,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Branching stages:** Split routes let players decide which target branch to tackle first.
 - **Platform recovery:** Temporary platforms return after a delay in branch layouts, preventing dead ends.
 - **Fast-lava stage:** Stage 8 increases time pressure while keeping the familiar hazard signals.
+- **Locked exits:** Attempting to leave before meeting objectives explains what the player still needs to do.
