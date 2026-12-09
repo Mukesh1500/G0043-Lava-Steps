@@ -50,3 +50,8 @@ No build step or external dependencies are required.
 ## Browser storage
 
 Options such as sound volume, music volume, and reduced motion are saved in the browser's local storage on the device. Clearing browser site data resets those preferences.
+
+
+## Stage and feature notes
+
+- **Stage 1 tutorial:** The first jumps teach movement and crumbling platforms before the final step introduces a visible, learnable drop trap.
