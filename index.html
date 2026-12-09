@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lava Steps — 2D Platformer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ominous cavern, anime-inspired devil, and glowing lava -->
+  <div class="cavern-backdrop" aria-hidden="true">
+    <svg class="cavern-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="cavernSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0b101b" />
+          <stop offset="55%" stop-color="#141c2e" />
+          <stop offset="100%" stop-color="#2a161b" />
+        </linearGradient>
+        <radialGradient id="lavaGlow" cx="50%" cy="100%" r="70%">
+          <stop offset="0%" stop-color="#ff7a18" stop-opacity="0.45" />
+          <stop offset="55%" stop-color="#d9381e" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#0b101b" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="lavaSurface" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffc145" />
+          <stop offset="22%" stop-color="#ff6a1a" />
+          <stop offset="100%" stop-color="#a81c0e" />
+        </linearGradient>
+        <radialGradient id="demonAura" cx="50%" cy="45%" r="58%">
+          <stop offset="0%" stop-color="#b51e2c" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#8c1720" stop-opacity="0" />
+        </radialGradient>
+        <filter id="eyeGlow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="8" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Cave gradient & warm upward glow -->
+      <rect width="1440" height="900" fill="url(#cavernSky)" />
+      <rect width="1440" height="900" fill="url(#lavaGlow)" />
+
+      <!-- Distant cavern silhouettes & stalactites -->
+      <path d="M0 0 H1440 V120 L1320 68 L1210 138 L1080 56 L950 112 L840 48 L710 92 L580 42 L450 115 L310 54 L190 128 L80 65 L0 110 Z" fill="#080c14" opacity="0.85" />
+      <path d="M0 780 L0 300 L95 360 L150 470 L185 680 L0 780 Z" fill="#0d1320" opacity="0.9" />
+      <path d="M1440 780 L1440 260 L1330 340 L1275 490 L1235 690 L1440 780 Z" fill="#0d1320" opacity="0.9" />
+
+      <!-- Anime-inspired devil watches from the cavern; glowing eyes and horns frame the menu -->
+      <ellipse cx="1110" cy="390" rx="310" ry="350" fill="url(#demonAura)" />
+      <g class="watching-demon" opacity="0.96">
+        <!-- Shoulders and dark cloak -->
+        <path d="M842 748 C854 643 884 565 950 526 Q1110 448 1270 526 C1336 565 1366 643 1378 748 Z"
+          fill="#090b13" stroke="#45131d" stroke-width="8" />
+        <path d="M950 548 Q1110 492 1270 548 L1218 748 H1002 Z" fill="#25101b" />
+        <path d="M1010 554 1050 748m170-194-40 194" stroke="#831d2a" stroke-width="7" opacity="0.8" />
+
+        <!-- Long swept hair and curved horns -->
+        <path d="M944 358 C889 296 893 224 856 168 C922 184 966 222 988 278
+          C1018 231 1057 206 1110 196 C1163 206 1202 231 1232 278
+          C1254 222 1298 184 1364 168 C1327 224 1331 296 1276 358
+          C1313 443 1286 526 1221 568 H999 C934 526 907 443 944 358 Z"
+          fill="#080a12" stroke="#37121b" stroke-width="8" />
+        <path d="M988 292 C1007 211 1060 167 1110 151 C1093 218 1077 251 1049 296 Z" fill="#d2b7b0" stroke="#31121a" stroke-width="7" />
+        <path d="M1232 292 C1213 211 1160 167 1110 151 C1127 218 1143 251 1171 296 Z" fill="#d2b7b0" stroke="#31121a" stroke-width="7" />
+        <path d="M1002 283 Q1110 232 1218 283 L1260 411 Q1248 526 1110 560 Q972 526 960 411 Z" fill="#c59a9a" stroke="#21111b" stroke-width="8" />
+
+        <!-- Anime face, sharp eyes, markings, and fanged grin -->
+        <path d="M970 386 Q1023 342 1084 379 L1042 407 1003 401 Z" fill="#f5b84f" filter="url(#eyeGlow)" />
+        <path d="M1250 386 Q1197 342 1136 379 L1178 407 1217 401 Z" fill="#f5b84f" filter="url(#eyeGlow)" />
+        <path d="M1027 378 1042 400m371-22-15 22" stroke="#21111b" stroke-width="8" stroke-linecap="round" />
+        <path d="M1110 402 1091 473 1110 486 1129 473 Z" fill="#8b5261" />
+        <path d="M1060 505 Q1110 534 1160 505 Q1148 548 1110 550 Q1072 548 1060 505 Z" fill="#3a101b" stroke="#68202b" stroke-width="5" />
+        <path d="m1080 513 8 20 8-15m44-5-8 20-8-15" fill="#fff0dd" />
+        <path d="M986 446 1028 431m196 15-42-15" stroke="#7c2330" stroke-width="7" />
+        <path d="M1083 367 1110 348 1137 367" fill="none" stroke="#7c2330" stroke-width="6" />
+      </g>
+
+      <!-- Glowing lava basin at bottom -->
+      <path class="lava-wave" d="M0 792 Q120 774 240 794 T480 788 T720 796 T960 786 T1200 794 T1440 788 V900 H0 Z" fill="url(#lavaSurface)" />
+      <path d="M0 792 Q120 774 240 794 T480 788 T720 796 T960 786 T1200 794 T1440 788" fill="none" stroke="#ffe18c" stroke-width="5" opacity="0.9" />
+      <circle cx="320" cy="836" r="14" fill="#ffd266" opacity="0.7" />
+      <circle cx="780" cy="842" r="18" fill="#ffd266" opacity="0.65" />
+      <circle cx="1140" cy="828" r="11" fill="#ffd266" opacity="0.75" />
+    </svg>
+    <div class="ember-layer"></div>
+  </div>
+
+  <!-- Main Start Screen View -->
+  <main id="start-screen" class="screen screen--active" aria-labelledby="game-title">
+    <div class="menu-shell">
+      <header class="title-block">
+        <p class="title-kicker">2D PLATFORMER</p>
+        <h1 id="game-title" class="game-title">LAVA STEPS</h1>
+        <p class="title-subtitle">Outrun the rising magma across crumbling stone</p>
+      </header>
+
+      <nav class="menu-panel" aria-label="Main Menu">
+        <button id="btn-start" class="menu-btn menu-btn--primary" type="button">
+          <span class="btn-label">START GAME</span>
+        </button>
+        <button id="btn-how-to-play" class="menu-btn menu-btn--secondary" type="button">
+          <span class="btn-label">HOW TO PLAY</span>
+        </button>
+        <button id="btn-options" class="menu-btn menu-btn--secondary" type="button">
+          <span class="btn-label">OPTIONS</span>
+        </button>
+      </nav>
+
+      <p class="controls-hint">Use <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>Tab</kbd> to navigate · <kbd>Enter</kbd> to select</p>
+    </div>
+  </main>
+
+  <!-- Modal Overlay for Level Select, How To Play, and Options -->
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <section
+      id="modal-dialog"
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <header class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button id="btn-close-modal" class="icon-btn" type="button" aria-label="Close panel">
+          ✕
+        </button>
+      </header>
+
+      <!-- Level Select Panel -->
+      <div id="panel-levels" class="modal-panel" hidden>
+        <p class="panel-lead">Choose a cavern stage to begin your climb:</p>
+        <div class="level-grid">
+          <button class="level-card level-card--unlocked" type="button" data-level="1">
+            <span class="level-badge">STAGE 1</span>
+            <strong class="level-name">First Steps</strong>
+            <span class="level-status">Playable · Cracked Stone</span>
+          </button>
+          <button class="level-card level-card--unlocked" type="button" data-level="2">
+            <span class="level-badge">STAGE 2</span>
+            <strong class="level-name">Magma Shaft</strong>
+            <span class="level-status">Playable · Two Routes &amp; Pendulum</span>
+          </button>
+          <button class="level-card level-card--unlocked" type="button" data-level="3">
+            <span class="level-badge">STAGE 3</span>
+            <strong class="level-name">Twin Sparks</strong>
+            <span class="level-status">Playable · Two Targets &amp; Pendulum</span>
+          </button>
+          <button class="level-card level-card--unlocked" type="button" data-level="4">
+            <span class="level-badge">STAGE 4</span>
+            <strong class="level-name">Caldera Exit</strong>
+            <span class="level-status">Playable · Zigzag &amp; Lava Vents</span>
+          </button>
+          <button class="level-card level-card--unlocked" type="button" data-level="5">
+            <span class="level-badge">STAGE 5</span>
+            <strong class="level-name">Shifting Ground</strong>
+            <span class="level-status">Playable · Moving Stones &amp; Vents</span>
+          </button>
+          <button class="level-card level-card--unlocked" type="button" data-level="6">
+            <span class="level-badge">STAGE 6</span>
+            <strong class="level-name">The Narrow Crossing</strong>
+            <span class="level-status">Playable · Checkpoint &amp; Transfers</span>
+          </button>
+          <button class="level-card level-card--unlocked" type="button" data-level="7">
+            <span class="level-badge">STAGE 7</span>
+            <strong class="level-name">Split Path</strong>
+            <span class="level-status">Playable · Branches &amp; Checkpoint</span>
+          </button>
+          <button class="level-card level-card--unlocked" type="button" data-level="8">
+            <span class="level-badge">STAGE 8</span>
+            <strong class="level-name">Rising Inferno</strong>
+            <span class="level-status">Playable · Fast Lava &amp; Target</span>
+          </button>
+          <button class="level-card level-card--unlocked" type="button" data-level="9">
+            <span class="level-badge">STAGE 9</span>
+            <strong class="level-name">Ember Gauntlet</strong>
+            <span class="level-status">Playable · Gauntlet &amp; Checkpoint</span>
+          </button>
+          <button class="level-card level-card--unlocked" type="button" data-level="10">
+            <span class="level-badge">STAGE 10</span>
+            <strong class="level-name">The Final Ascent</strong>
+            <span class="level-status">Playable · Finale &amp; Twin Targets</span>
+          </button>
+        </div>
+        <p id="level-feedback" class="panel-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- How To Play Panel -->
+      <div id="panel-how-to-play" class="modal-panel" hidden>
+        <div class="howto-grid">
+          <div class="howto-block">
+            <h3>Controls</h3>
+            <ul class="key-list">
+              <li><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd> — Move left &amp; right</li>
+              <li><kbd>W</kbd>, <kbd>↑</kbd>, or <kbd>Space</kbd> — Jump</li>
+              <li><kbd>R</kbd> — Quick restart stage</li>
+              <li><kbd>Esc</kbd> — Return to main menu</li>
+            </ul>
+          </div>
+          <div class="howto-block">
+            <h3>Disappearing Platforms</h3>
+            <p>
+              Cracked stone steps glow amber when you land on them and <strong>crumble away shortly after</strong>.
+              Keep moving upward—the lava below rises steadily, and standing still will drop you into the heat!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Options Panel -->
+      <div id="panel-options" class="modal-panel" hidden>
+        <div class="options-list">
+          <label class="option-row" for="opt-sound">
+            <span class="option-label">Sound Effects Volume</span>
+            <div class="option-control">
+              <input id="opt-sound" type="range" min="0" max="100" value="80" />
+              <span id="opt-sound-val" class="option-value">80%</span>
+            </div>
+          </label>
+
+          <label class="option-row" for="opt-music">
+            <span class="option-label">Music Volume</span>
+            <div class="option-control">
+              <input id="opt-music" type="range" min="0" max="100" value="60" />
+              <span id="opt-music-val" class="option-value">60%</span>
+            </div>
+          </label>
+
+          <label class="option-row option-row--toggle" for="opt-reduce-motion">
+            <span class="option-label">Reduce Background Motion</span>
+            <input id="opt-reduce-motion" type="checkbox" />
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-reset-options" class="menu-btn menu-btn--small" type="button">Reset Defaults</button>
+          <button id="btn-save-options" class="menu-btn menu-btn--primary menu-btn--small" type="button">Done</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Stage 1: First Steps Gameplay View -->
+  <section id="game-screen" class="screen" hidden aria-label="Stage 1: First Steps Gameplay">
+    <header class="game-hud">
+      <div class="hud-left">
+        <span id="hud-stage" class="hud-stage">Stage 1: First Steps</span>
+        <span id="hud-timer" class="hud-pill" aria-label="Elapsed time">00:00.0</span>
+        <span id="hud-targets" class="hud-pill hud-pill--targets" hidden>Targets: 0/2</span>
+        <span id="hud-checkpoint" class="hud-pill hud-pill--checkpoint" hidden>Checkpoint: Not Reached</span>
+        <div class="lava-meter" aria-label="Lava level">
+          <span class="lava-meter__label">LAVA</span>
+          <div class="lava-meter__track">
+            <div id="hud-lava-fill" class="lava-meter__fill"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <span id="hud-status" class="hud-status">Press <kbd>R</kbd> to Restart</span>
+        <button id="btn-restart-level" class="hud-btn" type="button">Restart</button>
+        <button id="btn-back-menu" class="hud-btn hud-btn--accent" type="button">Main Menu</button>
+      </div>
+    </header>
+
+    <div class="canvas-wrap">
+      <div class="canvas-stage">
+        <canvas id="game-canvas" width="960" height="540"></canvas>
+        <div id="level-complete-overlay" class="level-overlay" hidden role="dialog" aria-modal="false" aria-labelledby="complete-title">
+          <div class="level-overlay__card">
+            <p id="complete-kicker" class="level-overlay__kicker">STAGE 1 · FIRST STEPS</p>
+            <h2 id="complete-title" class="level-overlay__title">LEVEL COMPLETE!</h2>
+            <p id="complete-time" class="level-overlay__time">Time: 00:00.0</p>
+            <p id="complete-note" class="level-overlay__note" hidden></p>
+            <div class="level-overlay__actions">
+              <button id="btn-play-again" class="menu-btn menu-btn--secondary menu-btn--small" type="button">Play Again</button>
+              <button id="btn-next-stage" class="menu-btn menu-btn--primary menu-btn--small" type="button">Next Stage</button>
+              <button id="btn-replay-campaign" class="menu-btn menu-btn--primary menu-btn--small" type="button" hidden>Replay Campaign</button>
+              <button id="btn-complete-menu" class="menu-btn menu-btn--secondary menu-btn--small" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="touch-controls" aria-label="Touch Controls">
+        <div class="touch-group">
+          <button id="touch-left" class="touch-btn" type="button" aria-label="Move Left">◀</button>
+          <button id="touch-right" class="touch-btn" type="button" aria-label="Move Right">▶</button>
+        </div>
+        <button id="touch-jump" class="touch-btn touch-btn--jump" type="button" aria-label="Jump">JUMP</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>

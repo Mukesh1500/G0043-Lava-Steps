@@ -1,1 +1,52 @@
-# G0043-Lava-Steps
+# Lava Steps
+
+A single-screen 2D platformer built with vanilla HTML, CSS, JavaScript, and the HTML Canvas API. Cross crumbling platforms, avoid hazards, and escape the rising lava across a 10-stage campaign.
+
+## Run locally
+
+No build step or external dependencies are required.
+
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
+
+## Controls
+
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Move | `A` / `D` or `←` / `→` | On-screen left/right buttons |
+| Jump | `W`, `↑`, or `Space` | On-screen Jump button |
+| Restart stage | `R` | Restart button |
+| Return to menu | `Esc` | Main Menu button |
+
+## Campaign
+
+1. **First Steps** — Learn jumping and disappearing platforms.
+2. **Magma Shaft** — Choose a route and time a swinging hazard.
+3. **Twin Sparks** — Activate two targets while avoiding the pendulum.
+4. **Caldera Exit** — Climb past timed lava vents.
+5. **Shifting Ground** — Ride moving platforms and choose between routes.
+6. **The Narrow Crossing** — Use a checkpoint to practice precise transfers.
+7. **Split Path** — Activate targets along two checkpointed branches.
+8. **Rising Inferno** — Escape faster-rising lava after activating a target.
+9. **Ember Gauntlet** — Combine checkpoints, targets, moving platforms, and vents.
+10. **The Final Ascent** — Complete the campaign by activating both targets and reaching the exit.
+
+## Features
+
+- Ten playable stages with an increasing difficulty curve
+- Crumbling and disappearing platforms
+- Rising lava, moving platforms, pendulum hazards, and timed lava vents
+- Targets, checkpoints, locked exits, and campaign completion
+- Responsive menu and touch controls
+- Sound and motion settings saved in browser local storage
+- No libraries, packages, or build tools
+
+## Project files
+
+- `index.html` — Menu, game interface, dialogs, and decorative background
+- `styles.css` — Responsive layout and visual styling
+- `main.js` — Canvas rendering, input, physics, stage layouts, and game state
+
+## Browser storage
+
+Options such as sound volume, music volume, and reduced motion are saved in the browser's local storage on the device. Clearing browser site data resets those preferences.
