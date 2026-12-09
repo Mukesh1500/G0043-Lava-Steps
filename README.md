@@ -67,3 +67,4 @@ Options such as sound volume, music volume, and reduced motion are saved in the 
 - **Route choices:** Some stages offer a safer longer route alongside a faster, narrower route.
 - **Checkpoints:** Later stages activate safe ledges that become respawn points after a fall.
 - **Checkpoint progress:** Target progress is preserved when a checkpoint respawn is used in stages that support it.
+- **Branching stages:** Split routes let players decide which target branch to tackle first.
